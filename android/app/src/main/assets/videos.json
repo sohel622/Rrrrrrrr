@@ -1,0 +1,9 @@
+{
+  "videos": [
+    {
+      "title": "Sample clip",
+      "description": "A short test pattern clip bundled with the app.",
+      "file": "videos/sample.mp4"
+    }
+  ]
+}

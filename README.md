@@ -60,6 +60,18 @@ Open http://127.0.0.1:8000
 | `DB_PATH`       | `./data/gallery.db` | SQLite file           |
 | `MAX_UPLOAD_MB` | `200`          | Upload size limit          |
 
+## Android app and APK
+
+`android/` holds an offline Android app with its own bundled video list. It is built
+by GitHub Actions — no Android SDK needed on your machine.
+
+1. Open the repo's **Actions** tab → **Build Android APK** → **Run workflow**.
+2. When it finishes, download the **video-gallery-apk** artifact and install
+   `app-debug.apk` on the phone.
+
+To add a clip: put the MP4 in `android/app/src/main/assets/videos/`, add an entry to
+`android/app/src/main/assets/videos.json`, then push. See `android/README.md`.
+
 ## Tests
 
 ```bash

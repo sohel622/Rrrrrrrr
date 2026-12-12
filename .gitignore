@@ -9,3 +9,12 @@ media/
 *.db-wal
 *.db-shm
 .DS_Store
+
+# Android
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+*.iml
+*.apk

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Video Gallery</string>
+    <string name="gallery_title">Video gallery</string>
+    <string name="empty_message">No videos yet. Add clips to assets/videos and list them in assets/videos.json.</string>
+    <string name="missing_video">This video file is missing.</string>
+    <string name="thumbnail">Video thumbnail</string>
+
+    <plurals name="video_count">
+        <item quantity="one">%d video</item>
+        <item quantity="other">%d videos</item>
+    </plurals>
+</resources>
