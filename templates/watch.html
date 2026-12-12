@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ video.title }} · {{ app_name }}{% endblock %}
+
+{% block content %}
+<a class="back" href="/">← Back to gallery</a>
+
+<div class="watch">
+  <section class="player">
+    <video controls playsinline preload="metadata" src="{{ video.url }}"></video>
+    <h1 class="watch-title">{{ video.title }}</h1>
+    <p class="meta">
+      {{ video.uploader }} · {{ video.views }} view{% if video.views != 1 %}s{% endif %} ·
+      {{ video.size_bytes | filesize }} · {{ video.created_at | friendly_date }}
+    </p>
+    {% if video.description %}<p class="watch-desc">{{ video.description }}</p>{% endif %}
+    <p class="meta muted">File: {{ video.original_name }} ({{ video.mime_type }})</p>
+  </section>
+
+  {% if related %}
+  <aside class="related">
+    <h2>More videos</h2>
+    <ul>
+      {% for item in related %}
+      <li>
+        <a href="/v/{{ item.id }}">
+          <video preload="metadata" muted playsinline src="{{ item.url }}"></video>
+          <span>
+            <strong>{{ item.title }}</strong>
+            <small>{{ item.uploader }} · {{ item.views }} views</small>
+          </span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </aside>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Gallery · {{ app_name }}{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Video gallery</h1>
+    <p class="muted">{{ total }} video{% if total != 1 %}s{% endif %} uploaded{% if q %} for "{{ q }}"{% endif %}.</p>
+  </div>
+  <a class="btn btn-primary" href="/upload">Upload a video</a>
+</section>
+
+<form class="search" action="/" method="get" role="search">
+  <input type="search" name="q" value="{{ q }}" placeholder="Search by title, description or uploader" aria-label="Search videos">
+  <button class="btn" type="submit">Search</button>
+  {% if q %}<a class="btn btn-ghost" href="/">Clear</a>{% endif %}
+</form>
+
+{% if videos %}
+<div class="grid">
+  {% for video in videos %}
+  <article class="card">
+    <a class="thumb" href="/v/{{ video.id }}">
+      <video preload="metadata" muted playsinline src="{{ video.url }}"></video>
+      <span class="play">▶</span>
+    </a>
+    <div class="card-body">
+      <h2 class="card-title"><a href="/v/{{ video.id }}">{{ video.title }}</a></h2>
+      {% if video.description %}<p class="card-desc">{{ video.description }}</p>{% endif %}
+      <p class="meta">
+        {{ video.uploader }} · {{ video.views }} view{% if video.views != 1 %}s{% endif %} ·
+        {{ video.size_bytes | filesize }} · {{ video.created_at | friendly_date }}
+      </p>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+
+{% if pages > 1 %}
+<nav class="pager" aria-label="Pagination">
+  {% if page > 1 %}<a class="btn btn-ghost" href="/?q={{ q }}&page={{ page - 1 }}">← Previous</a>{% endif %}
+  {% for number in page_numbers %}
+    {% if number == page %}
+      <span class="page is-current">{{ number }}</span>
+    {% else %}
+      <a class="page" href="/?q={{ q }}&page={{ number }}">{{ number }}</a>
+    {% endif %}
+  {% endfor %}
+  {% if page < pages %}<a class="btn btn-ghost" href="/?q={{ q }}&page={{ page + 1 }}">Next →</a>{% endif %}
+</nav>
+{% endif %}
+
+{% else %}
+<div class="empty">
+  <p>{% if q %}No videos match "{{ q }}".{% else %}No videos yet.{% endif %}</p>
+  <a class="btn btn-primary" href="/upload">Upload the first one</a>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/gallery.js?v={{ app_version }}"></script>
+{% endblock %}

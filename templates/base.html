@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ app_name }}{% endblock %}</title>
+  <link rel="stylesheet" href="/static/css/style.css?v={{ app_version }}">
+</head>
+<body data-max-upload-mb="{{ max_upload_mb }}">
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="brand-mark">▶</span>
+      <span>{{ app_name }}</span>
+    </a>
+    <nav class="nav">
+      <a href="/" class="{% if active == 'gallery' %}is-active{% endif %}">Gallery</a>
+      <a href="/upload" class="{% if active == 'upload' %}is-active{% endif %}">Upload</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <span>{{ app_name }} · v{{ app_version }}</span>
+    <span>build {{ build_stamp }}</span>
+  </footer>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>

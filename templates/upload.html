@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Upload · {{ app_name }}{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Upload a video</h1>
+    <p class="muted">MP4, M4V, WebM, MOV, OGV or MKV · up to {{ max_upload_mb }} MB</p>
+  </div>
+</section>
+
+<form id="upload-form" class="form" enctype="multipart/form-data" novalidate>
+  <label class="drop" id="drop-zone">
+    <input type="file" id="file" name="file" accept="video/*" required>
+    <span class="drop-icon">⬆</span>
+    <span class="drop-text" id="drop-text">Choose a video file or drag it here</span>
+  </label>
+
+  <label class="field">
+    <span>Title *</span>
+    <input type="text" name="title" id="title" maxlength="120" required placeholder="Give the video a name">
+  </label>
+
+  <label class="field">
+    <span>Description</span>
+    <textarea name="description" id="description" rows="3" maxlength="2000" placeholder="What is this video about?"></textarea>
+  </label>
+
+  <label class="field">
+    <span>Your name</span>
+    <input type="text" name="uploader" id="uploader" maxlength="60" placeholder="Anonymous">
+  </label>
+
+  <div class="actions">
+    <button class="btn btn-primary" type="submit" id="submit">Upload</button>
+    <a class="btn btn-ghost" href="/">Cancel</a>
+  </div>
+
+  <div class="progress" id="progress" hidden>
+    <div class="progress-bar" id="progress-bar"></div>
+  </div>
+  <p class="status" id="status" role="status"></p>
+</form>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/upload.js?v={{ app_version }}"></script>
+{% endblock %}
